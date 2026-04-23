@@ -71,3 +71,14 @@ export default defineConfig([
   },
 ])
 ```
+
+
+g^x mod p
+
+g = 23 
+p = 13
+
+
+1 - 
+
+2 - 

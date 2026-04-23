@@ -15,10 +15,12 @@ export interface ChatMessage {
 export interface ChatJoinPayload {
   room: ChatRoomName
   nickname: ChatNickname
+  clientPublicKey: string
 }
 
 export interface ChatJoinAckOk {
   ok: true
+  serverPublicKey: string
 }
 
 export interface ChatJoinAckError {
@@ -30,7 +32,7 @@ export type ChatJoinAck = ChatJoinAckOk | ChatJoinAckError
 
 export interface ChatSendPayload {
   room: ChatRoomName
-  text: string
+  encrypted: ChatEncryptedText
 }
 
 export interface ChatSendAckOk {
@@ -44,9 +46,19 @@ export interface ChatSendAckError {
 
 export type ChatSendAck = ChatSendAckOk | ChatSendAckError
 
+export interface ChatEncryptedText {
+  iv: string
+  ciphertext: string
+}
+
+export type ChatEncryptedMessage = Omit<ChatMessage, 'text'> & {
+  text: ChatEncryptedText
+}
+
 export interface SocketChatData {
   room?: ChatRoomName
   nickname?: ChatNickname
+  sharedKey?: Buffer
 }
 
 export const DEFAULT_ROOM = 'public'

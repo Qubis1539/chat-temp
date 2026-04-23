@@ -1,59 +1,59 @@
-import './App.css'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useChatSocket } from './chat/useChatSocket'
+import "./App.css";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useChatSocket } from "./chat/useChatSocket";
 
 function App() {
   const backendUrl = useMemo(
-    () => import.meta.env.VITE_BACKEND_URL ?? 'http://localhost:3002',
+    () => import.meta.env.VITE_BACKEND_URL ?? "http://localhost:3002",
     [],
-  )
+  );
 
-  const [room, setRoom] = useState('public')
-  const [nickname, setNickname] = useState('user')
-  const [text, setText] = useState('')
-  const [uiError, setUiError] = useState<string | null>(null)
+  const [room, setRoom] = useState("public");
+  const [nickname, setNickname] = useState("user");
+  const [text, setText] = useState("");
+  const [uiError, setUiError] = useState<string | null>(null);
 
   const { status, error, messages, connect, disconnect, sendMessage } =
-    useChatSocket(backendUrl)
+    useChatSocket(backendUrl);
 
-  const endRef = useRef<HTMLDivElement | null>(null)
-
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
-  }, [messages.length])
+  const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setUiError(null)
-  }, [room, nickname])
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages.length]);
+  
+  useEffect(() => {
+    setUiError(null);
+  }, [room, nickname]);
 
-  const connected = status === 'connected'
-  const connecting = status === 'connecting'
+  const connected = status === "connected";
+  const connecting = status === "connecting";
 
   const handleConnect = () => {
-    const normalizedRoom = room.trim()
-    const normalizedNickname = nickname.trim()
+    const normalizedRoom = room.trim();
+    const normalizedNickname = nickname.trim();
 
     if (!normalizedRoom) {
-      setUiError('Укажите имя комнаты')
-      return
+      setUiError("Укажите имя комнаты");
+      return;
     }
     if (!normalizedNickname) {
-      setUiError('Укажите никнейм')
-      return
+      setUiError("Укажите никнейм");
+      return;
     }
 
-    setUiError(null)
-    connect({ room: normalizedRoom, nickname: normalizedNickname })
-  }
+    setUiError(null);
+    connect({ room: normalizedRoom, nickname: normalizedNickname });
+  };
 
   const handleSend = () => {
-    const payload = text.trim()
-    if (!payload) return
+    const payload = text.trim();
+    if (!payload) return;
 
-    setUiError(null)
-    sendMessage(payload)
-    setText('')
-  }
+    setUiError(null);
+    sendMessage(payload);
+    setText("");
+  };
 
   return (
     <div className="chatPage">
@@ -108,7 +108,7 @@ function App() {
           <span>
             Статус: <b>{status}</b>
           </span>
-          {uiError ?? error ? (
+          {(uiError ?? error) ? (
             <span className="chatError">{uiError ?? error}</span>
           ) : null}
         </div>
@@ -125,13 +125,13 @@ function App() {
               <div
                 key={m.id}
                 className={
-                  m.kind === 'system'
-                    ? 'chatMessage chatSystem'
-                    : 'chatMessage chatUser'
+                  m.kind === "system"
+                    ? "chatMessage chatSystem"
+                    : "chatMessage chatUser"
                 }
               >
                 <div className="chatAuthor">
-                  {m.kind === 'system' ? 'Система' : m.author}
+                  {m.kind === "system" ? "Система" : m.author}
                 </div>
                 <div className="chatText">{m.text}</div>
               </div>
@@ -146,11 +146,13 @@ function App() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder={
-                connected ? 'Введите сообщение...' : 'Подключитесь, чтобы писать'
+                connected
+                  ? "Введите сообщение..."
+                  : "Подключитесь, чтобы писать"
               }
               disabled={!connected}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') handleSend()
+                if (e.key === "Enter") handleSend();
               }}
             />
             <button
@@ -164,12 +166,12 @@ function App() {
         </div>
 
         <div className="chatFooterHint">
-          Пример для масштабирования: комнаты, история и отдельный слой
-          сервиса на сервере.
+          Пример для масштабирования: комнаты, история и отдельный слой сервиса
+          на сервере.
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
